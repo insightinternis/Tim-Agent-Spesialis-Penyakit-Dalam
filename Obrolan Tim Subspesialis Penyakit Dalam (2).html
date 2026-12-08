@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Obrolan Tim Subspesialis Penyakit Dalam — dr. Puguh Widagdo, SpPD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%231249a8'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-dasharray='365 140' transform='rotate(-25 100 100)'/%3E%3Ccircle cx='100' cy='100' r='72' fill='none' stroke='%23ffffff' stroke-width='4' stroke-dasharray='280 120' transform='rotate(65 100 100)'/%3E%3Cg font-family='Georgia, serif' font-weight='700' font-style='italic' text-anchor='middle' stroke='%23ffffff' stroke-width='8' stroke-linejoin='round' paint-order='stroke fill' fill='%231249a8'%3E%3Ctext x='103' y='76' font-size='37' transform='rotate(-7 103 76)'%3EIlmu%3C/text%3E%3Ctext x='101' y='109' font-size='35' transform='rotate(-5 101 109)'%3EPenyakit%3C/text%3E%3Ctext x='102' y='142' font-size='36' transform='rotate(-4 102 142)'%3EDalam%3C/text%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #0f1218;
+    --sf: #181c25;
+    --sf2: #20252f;
+    --tx: #eceae4;
+    --mu: #9aa0ac;
+    --ac: #d9b36c;
+    --ln: #2a303c;
+    --me: #24334d;
+    --ch: #322817;
+    --ch-border: #634d27;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f6f3ec;
+    --sf: #ffffff;
+    --sf2: #ece8de;
+    --tx: #1b1d22;
+    --mu: #626772;
+    --ac: #8a6416;
+    --ln: #ddd8cb;
+    --me: #dbe6f7;
+    --ch: #f7ebd2;
+    --ch-border: #d4b679;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--tx);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ln);
+    border-radius: 9999px;
+  }
+
+  @keyframes pulseDot {
+    0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+    40% { opacity: 1; transform: scale(1); }
+  }
+  .dot-flashing span {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--ac);
+    margin: 0 2px;
+    animation: pulseDot 1.3s infinite ease-in-out both;
+  }
+  .dot-flashing span:nth-child(1) { animation-delay: -0.32s; }
+  .dot-flashing span:nth-child(2) { animation-delay: -0.16s; }
+  .dot-flashing span:nth-child(3) { animation-delay: 0s; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg-anim {
+    animation: fadeSlideUp 0.2s ease-out forwards;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<div id="app" class="h-full flex flex-col max-w-3xl mx-auto border-x border-[var(--ln)] shadow-2xl bg-[var(--bg)]">
+
+  <!-- HEADER UTAMA -->
+  <header class="px-3.5 sm:px-4 py-3 border-b border-[var(--ln)] flex items-center gap-3 bg-[var(--sf)] shrink-0 z-10">
+    <button id="back" type="button" hidden aria-label="Kembali ke daftar tim"
+      class="px-3 py-2 rounded-xl bg-[var(--sf2)] border border-[var(--ln)] text-[var(--tx)] hover:border-[var(--ac)] active:scale-95 transition flex items-center justify-center font-bold text-sm shrink-0">
+      ←
+    </button>
+
+    <!-- Kotak Logo 'Ilmu Penyakit Dalam' di Sebelah Kiri Judul Header -->
+    <div id="hdrLogoBox" title="Ilmu Penyakit Dalam"
+      class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-2 border-[var(--ac)] p-0.5 shrink-0 flex items-center justify-center shadow-sm overflow-hidden">
+    </div>
+
+    <div class="flex-1 min-w-0">
+      <h1 id="ttl" class="font-editorial font-bold text-xl sm:text-2xl leading-tight truncate text-[var(--tx)]">
+        Obrolan Tim Subspesialis Penyakit Dalam
+      </h1>
+      <small id="subttl" class="block text-xs text-[var(--mu)] truncate mt-0.5">
+        Chief Leader: dr. Puguh Widagdo, SpPD • 11 Subspesialis IPD &amp; Gizi Klinik
+      </small>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="stop" type="button" hidden
+        class="px-2.5 sm:px-3 py-2 rounded-xl bg-red-900/40 border border-red-500/40 text-red-200 hover:bg-red-800/50 active:scale-95 transition text-xs font-semibold">
+        Stop
+      </button>
+      <button id="reset" type="button" hidden
+        class="px-2.5 sm:px-3 py-2 rounded-xl bg-[var(--sf2)] border border-[var(--ln)] text-[var(--tx)] hover:border-[var(--ac)] active:scale-95 transition text-xs font-medium">
+        Reset
+      </button>
+      <button id="themeToggle" type="button" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema Gelap/Terang"
+        class="px-2.5 py-2 rounded-xl bg-[var(--sf2)] border border-[var(--ln)] text-[var(--tx)] hover:border-[var(--ac)] active:scale-95 transition text-xs font-medium flex items-center gap-1">
+        <span id="themeIcon">☀️</span>
+        <span class="hidden sm:inline">Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- DAFTAR RUANG OBROLAN & RAPAT TIM -->
+  <main id="list" class="flex-1 overflow-y-auto divide-y divide-[var(--ln)]"></main>
+
+  <!-- RUANG OBROLAN / RAPAT TIM -->
+  <section id="chat" class="hidden flex-1 flex-col min-h-0">
+    <!-- Daftar Pesan -->
+    <div id="msgs" class="flex-1 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3"></div>
+
+    <!-- Contoh Skenario Kasus Cepat -->
+    <div id="examplesBar" class="px-3.5 sm:px-4 pb-2.5 pt-1 flex flex-col gap-1.5 shrink-0">
+      <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--mu)]">
+        Contoh Kasus Cepat (Klik untuk Mengisi):
+      </div>
+      <div id="examplesList" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- Catatan Edukasi Medis -->
+    <div id="nt" class="px-4 py-1.5 text-[11px] text-[var(--mu)] text-center border-t border-[var(--ln)] bg-[var(--sf)] shrink-0">
+      Draf pendukung edukasi &amp; diskusi klinis; keputusan medis akhir tetap pada dokter pemeriksa. Jangan masukkan identitas pasien.
+    </div>
+
+    <!-- Footer Input Pesan -->
+    <footer class="flex items-end gap-2 p-3 border-t border-[var(--ln)] bg-[var(--sf)] shrink-0">
+      <textarea id="in" rows="1" placeholder="Tulis kasus klinis atau pertanyaan... (Enter untuk kirim)"
+        class="flex-1 resize-none min-h-[44px] max-h-32 bg-[var(--bg)] text-[var(--tx)] border border-[var(--ln)] focus:border-[var(--ac)] focus:outline-none rounded-xl px-3.5 py-2.5 text-sm leading-relaxed transition"></textarea>
+      <button id="send" type="button"
+        class="px-4 py-2.5 h-[44px] rounded-xl bg-[var(--ac)] text-[#14110a] font-bold text-sm hover:brightness-110 active:scale-95 transition shrink-0 disabled:opacity-45 disabled:pointer-events-none">
+        Kirim
+      </button>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /**
+   * 1. LOGO SVG PRESISI: LINGKARAN BIRU "ILMU PENYAKIT DALAM"
+   */
+  const LOGO_SVG = `
+  <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Ilmu Penyakit Dalam">
+    <circle cx="100" cy="100" r="94" fill="#1249a8"/>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-dasharray="365 140" stroke-linecap="round" transform="rotate(-25 100 100)"/>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="280 120" stroke-linecap="round" transform="rotate(65 100 100)"/>
+    <g font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-style="italic" text-anchor="middle" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill" fill="#1249a8">
+      <text x="103" y="76" font-size="37" transform="rotate(-7 103 76)">Ilmu</text>
+      <text x="101" y="109" font-size="35" transform="rotate(-5 101 109)">Penyakit</text>
+      <text x="102" y="142" font-size="36" transform="rotate(-4 102 142)">Dalam</text>
+    </g>
+  </svg>`;
+
+  /**
+   * 2. DATA RAPAT TIM, CHIEF LEADER, 11 SUBSPESIALIS IPD & 3 GIZI KLINIK
+   */
+  const RAPAT_ROOM = {
+    id: "RAPAT",
+    name: "Rapat Tim Multidisiplin",
+    sub: "Dipimpin Chief Leader: dr. Puguh Widagdo, SpPD",
+    col: "#ffffff",
+    useLogo: true,
+    pill: "Rapat Tim",
+    focus: "dr. Puguh Widagdo, SpPD membuka rapat, memilih subspesialis relevan, menghimpun analisis tiap tim, lalu merumuskan kesimpulan bersama."
+  };
+
+  const AGENTS = [
+    {
+      id: "CHIEF",
+      name: "dr. Puguh Widagdo, SpPD",
+      sub: "Chief Leader Tim Subspesialis Penyakit Dalam",
+      col: "#d9b36c",
+      useLogo: true,
+      pill: "Chief Leader",
+      focus: "Koordinator utama seluruh tim subspesialis: memilah kasus, memimpin rapat tim, menyusun prioritas diagnosis dan tatalaksana terpadu, serta merangkum kesimpulan akhir.",
+      localInsights: {
+        dd: "Evaluasi multi-sistem dengan mempertimbangkan keterkaitan antar-organ serta kondisi komorbid utama pasien.",
+        workup: "Darah lengkap, fungsi ginjal (ureum, kreatinin, eGFR), fungsi hati (SGOT, SGPT, bilirubin), elektrolit, glukosa darah, urinalisis, serta EKG/foto toraks sesuai indikasi.",
+        plan: "Stabilisasi tanda vital dan gejala akut, tinjau ulang seluruh daftar obat (rekonsiliasi medikasi), serta koordinasikan konsul subspesialis prioritas."
+      }
+    },
+    {
+      id: "KAI",
+      name: "Alergi-Imunologi Klinik (Sp.PD-KAI)",
+      sub: "Subspesialis Alergi-Imunologi",
+      col: "#e58e8e",
+      focus: "alergi obat/makanan, asma alergi, rinitis alergi, urtikaria kronis, angioedema, penyakit autoimun sistemik, dan vaskulitis.",
+      localInsights: {
+        dd: "Reaksi hipersensitivitas obat (tipe cepat maupun lambat), urtikaria kronis spontan, vaskulitis sistemik, atau flare penyakit autoimun.",
+        workup: "Darah lengkap (hitung eosinofil), IgE total/spesifik, komplemen C3/C4, ANA profil/ANCA bila dicurigai autoimun atau vaskulitis, serta uji alergi terarah saat stabil.",
+        plan: "Hentikan segera agen pencetus yang dicurigai, berikan antihistamin generasi baru atau kortikosteroid terukur sesuai derajat keparahan, dan edukasi kartu kewaspadaan alergi."
+      }
+    },
+    {
+      id: "KEMD",
+      name: "Endokrin, Metabolik & Diabetes (Sp.PD-KEMD)",
+      sub: "Subspesialis Endokrin-Metabolik",
+      col: "#e0a96d",
+      focus: "hormon, metabolisme, gangguan tiroid, diabetes melitus, krisis hiperglikemia, dislipidemia, dan sindrom metabolik.",
+      localInsights: {
+        dd: "Diabetes melitus tipe 2 tidak terkontrol dengan komplikasi mikro/makrovaskular, krisis hiperglikemia (KAD/SHH), hipoglikemia iatrogenik, atau disfungsi tiroid.",
+        workup: "Glukosa darah puasa/2 jam PP, HbA1c, profil lipid, keton darah/urin, TSH & FT4, serta skrining mikroalbuminuria.",
+        plan: "Targetkan kendali glikemik aman tanpa risiko hipoglikemia, sesuaikan regimen insulin atau OAD terhadap fungsi ginjal dan hati, serta kendalikan faktor risiko metabolik."
+      }
+    },
+    {
+      id: "KGEH",
+      name: "Gastroenterologi-Hepatologi (Sp.PD-KGEH)",
+      sub: "Subspesialis Gastro-Hepatologi",
+      col: "#a8c97f",
+      focus: "penyakit saluran cerna (lambung, usus, pankreas), perdarahan saluran cerna, hepatitis, sirosis hati, dan kantung empedu.",
+      localInsights: {
+        dd: "Gastritis erosif/ulkus peptikum (termasuk akibat NSAID), hepatitis akut/kronis, dekompensasi sirosis hati, kolestasis/kolelitiasis, atau pankreatitis.",
+        workup: "SGOT/SGPT, bilirubin total/direk/indirek, albumin, PT/INR, marka hepatitis virus (HBsAg, Anti-HCV), amilase/lipase, dan USG abdomen.",
+        plan: "Proteksi mukosa lambung (PPI), hindari obat hepatotoksik maupun NSAID, koreksi gangguan koagulasi/hipoalbuminemia bila ada, serta evaluasi indikasi endoskopi."
+      }
+    },
+    {
+      id: "KGH",
+      name: "Ginjal-Hipertensi (Sp.PD-KGH)",
+      sub: "Subspesialis Ginjal-Hipertensi",
+      col: "#7fb8d9",
+      focus: "penyakit ginjal kronis (CKD), gangguan ginjal akut (AKI), sindrom nefrotik, dialisis/CAPD, dan hipertensi kompleks.",
+      localInsights: {
+        dd: "Perburukan akut pada penyakit ginjal kronis (acute-on-chronic kidney disease), kelebihan beban cairan (fluid overload), hipertensi resisten, atau nefropati diabetik/hipertensif.",
+        workup: "Ureum, kreatinin, estimasi LFG (eGFR), elektrolit lengkap (Na, K, Cl), analisis gas darah (status asam-basa), urinalisis rutin, dan rasio albumin-kreatinin urin (uACR).",
+        plan: "Hitung balans cairan ketat, koreksi hiperkalemia atau asidosis metabolik bila ditemukan, sesuaikan seluruh dosis obat nefrotoksik/ekskresi ginjal, dan optimalkan kontrol tekanan darah."
+      }
+    },
+    {
+      id: "KGer",
+      name: "Geriatri (Sp.PD-KGer)",
+      sub: "Subspesialis Geriatri",
+      col: "#b9a1d9",
+      focus: "masalah kesehatan multipel pada lansia, polifarmasi, sindrom kerapuhan (frailty), delirium, risiko jatuh, dan perawatan holistik.",
+      localInsights: {
+        dd: "Interaksi obat akibat polifarmasi, efek samping medikasi pada usia lanjut, delirium sekunder akibat infeksi/gangguan metabolik, serta sindrom geriatri (imobilisasi/instabilitas).",
+        workup: "Pengkajian Paripurna Pasien Geriatri (P3G): skrining status fungsional (ADL), kognitif (MMSE/MoCA), status nutrisi (MNA), serta telaah seluruh obat dan suplemen.",
+        plan: "Lakukan deprescribing obat berisiko tinggi (kriteria Beers), mulai terapi dengan prinsip 'start low, go slow', cegah risiko jatuh, dan libatkan dukungan keluarga/caregiver."
+      }
+    },
+    {
+      id: "KHOM",
+      name: "Hematologi-Onkologi Medik (Sp.PD-KHOM)",
+      sub: "Subspesialis Hemato-Onkologi",
+      col: "#d97f9f",
+      focus: "kelainan darah (anemia berat, trombositopenia, gangguan pembekuan/trombosis, leukemia/limfoma) dan terapi sistemik kanker.",
+      localInsights: {
+        dd: "Anemia penyakit kronis vs defisiensi besi/B12, trombositopenia imun/sekunder, gangguan hemostasis, atau keganasan hematologi/solid yang mendasari.",
+        workup: "Darah lengkap dengan indeks eritrosit, gambaran darah tepi (GDT), retikulosit, profil besi (feritin, SI, TIBC), LDH, serta faal hemostasis (PT, aPTT, D-dimer).",
+        plan: "Tentukan indikasi transfusi komponen darah secara rasional sesuai ambang klinis, evaluasi profilaksis/terapi trombosis, dan rencanakan diagnostik lanjutan bila dicurigai keganasan."
+      }
+    },
+    {
+      id: "KKV",
+      name: "Kardiovaskular (Sp.PD-KKV)",
+      sub: "Subspesialis Kardiovaskular",
+      col: "#e06a6a",
+      focus: "penyakit jantung koroner, gagal jantung akut/kronis, aritmia, hipertensi kardiovaskular, dan evaluasi risiko jantung.",
+      localInsights: {
+        dd: "Gagal jantung kongestif dekompensata (HFrEF/HFpEF), sindrom koroner akut/iskemia miokard, aritmia (fibrilasi atrium), atau krisis hipertensi.",
+        workup: "EKG 12 sadapan, foto toraks PA, marka jantung (Troponin, NT-proBNP/BNP), serta ekokardiografi transtorakal untuk menilai fungsi pompa dan katup jantung.",
+        plan: "Optimalkan status hemodinamik dan kongesti cairan (diuretik terukur bila overload), mulai/titrasi terapi gagal jantung berbasis bukti (GDMT), dan pantau irama jantung."
+      }
+    },
+    {
+      id: "KPTI",
+      name: "Penyakit Tropik-Infeksi (Sp.PD-KPTI)",
+      sub: "Subspesialis Tropik-Infeksi",
+      col: "#8fd9b5",
+      focus: "infeksi bakteri, virus, jamur, HIV/AIDS, parasit, demam berdarah, tifoid, sepsis, dan pengendalian resistensi antimikroba.",
+      localInsights: {
+        dd: "Infeksi tropis akut (demam dengue, demam tifoid, leptospirosis, malaria), infeksi bakterial fokal/sistemik, atau sepsis dengan fokus infeksi tersembunyi.",
+        workup: "Darah lengkap serial, CRP/Prokalsitonin, serologi infeksi tropis (NS1/IgM-IgG dengue, tubex/widal, leptospira), kultur darah/urin sebelum antibiotik, dan foto toraks.",
+        plan: "Nilai skor qSOFA/SOFA untuk deteksi dini sepsis, berikan terapi cairan adekuat, dan gunakan antimikroba empiris secara bijak sesuai fokus infeksi serta pola kuman."
+      }
+    },
+    {
+      id: "KPsi",
+      name: "Psikosomatik (Sp.PD-KPsi)",
+      sub: "Subspesialis Psikosomatik",
+      col: "#d9c97f",
+      focus: "keluhan fisik/organ dalam yang berkaitan erat dengan stres psikologis, gangguan cemas/depresi pada penyakit kronis, dan gangguan tidur.",
+      localInsights: {
+        dd: "Gangguan somatoform/fungsional saluran cerna atau kardiorespirasi, gangguan cemas menyeluruh, atau distres psikologis sekunder akibat penyakit medis kronis.",
+        workup: "Pastikan kelainan organik akut telah disingkirkan secara proporsional, lalu lakukan skrining psikometri (HADS, SRQ-29, atau penilaian kualitas tidur).",
+        plan: "Bangun komunikasi empatik, edukasi hubungan pikiran-tubuh (axis neuro-imuno-endokrin), latih teknik relaksasi napas, dan pertimbangkan psikoterapi/farmakoterapi ringan bila perlu."
+      }
+    },
+    {
+      id: "KP",
+      name: "Pulmonologi (Sp.PD-KP)",
+      sub: "Subspesialis Pulmonologi",
+      col: "#7fd0d9",
+      focus: "penyakit saluran napas dan paru: PPOK eksaserbasi, asma bronkial, pneumonia, tuberkulosis paru, efusi pleura, dan gagal napas.",
+      localInsights: {
+        dd: "Pneumonia komunitas/nosokomial, eksaserbasi akut PPOK atau asma, efusi pleura (transudat vs eksudat), atau infeksi tuberkulosis paru.",
+        workup: "Oksimetri nadi (SpO2), foto toraks PA/lateral, analisis gas darah (bila sesak berat), pemeriksaan sputum (pewarnaan Gram, kultur, TCM/BTA), serta spirometri bila stabil.",
+        plan: "Pertahankan oksigenasi target (SpO2 92–96% atau 88–92% pada retensi CO2), berikan bronkodilator inhalasi bila terdapat bronkospasme, dan tata laksana infeksi/efusi sesuai etiologi."
+      }
+    },
+    {
+      id: "KR",
+      name: "Reumatologi (Sp.PD-KR)",
+      sub: "Subspesialis Reumatologi",
+      col: "#c9a07f",
+      focus: "penyakit sendi, otot, tulang non-bedah, osteoartritis, artritis gout, artritis reumatoid, lupus (SLE), dan osteoporosis.",
+      localInsights: {
+        dd: "Osteoartritis lutut/sendi besar, artritis gout akut/kronis, artritis inflamatorik autoimun (RA/SLE), atau nyeri muskuloskeletal mekanik.",
+        workup: "LED, CRP, kadar asam urat serum, foto polos sendi yang dikeluhkan, serta faktor reumatoid (RF)/Anti-CCP/ANA bila dicurigai artritis autoimun.",
+        plan: "Kendalikan nyeri dan inflamasi dengan memilih analgesik paling aman terhadap lambung, ginjal, dan jantung (hindari NSAID sistemik jangka panjang bila ada risiko GI/CKD), serta terapi non-farmakologis."
+      }
+    },
+    {
+      id: "GKKM",
+      name: "Gizi Klinik: Kelainan Metabolisme (Sp.GK Subsp.KM)",
+      sub: "Subspesialis Gizi Metabolik",
+      col: "#b5d96a",
+      focus: "terapi nutrisi medis presisi untuk diabetes komplikasi, dislipidemia berat, CKD/dialisis, sirosis hati, gagal jantung, dan malnutrisi.",
+      localInsights: {
+        dd: "Malnutrisi energi-protein pada penyakit kronis, ketidakseimbangan asupan makronutrien/cairan-natrium pada CKD/gagal jantung, atau kontrol glikemik diet yang belum optimal.",
+        workup: "Antropometri (BB aktual/ideal, IMT, lingkar lengan atas), asupan makan 24 jam (food recall), albumin, prealbumin, elektrolit, dan profil metabolik.",
+        plan: "Susun preskripsi diet individual: kalori 25–30 kkal/kgBB/hari, protein disesuaikan status fungsi ginjal (0,6–0,8 g/kgBB pada CKD non-dialisis atau 1,2 g/kgBB pada dialisis), serta pembatasan natrium (<2 g/hari) dan cairan bila edema."
+      }
+    },
+    {
+      id: "GKPK",
+      name: "Gizi Klinik: Penyakit Kritis (Sp.GK Subsp.PK)",
+      sub: "Subspesialis Gizi Penyakit Kritis",
+      col: "#d98f5f",
+      focus: "dukungan nutrisi pasien gawat darurat/ICU/HCU, kebutuhan kalori/protein pada sepsis/ventilator, serta nutrisi enteral (NGT) & parenteral.",
+      localInsights: {
+        dd: "Hiperkatabolisme akibat stres metabolik akut/sepsis, intoleransi saluran cerna pada sakit kritis, atau risiko sindrom refeeding pada pasien malnutrisi berat.",
+        workup: "Skor risiko nutrisi kritis (NUTRIC score), penilaian toleransi gastrointestinal (residu lambung, bising usus), elektrolit (kalium, fosfat, magnesium), dan glukosa darah serial.",
+        plan: "Inisiasi nutrisi enteral dini secara bertahap (trophic feeding) bila hemodinamik stabil, targetkan protein 1,2–2,0 g/kgBB/hari dengan pemantauan ketat elektrolit refeeding."
+      }
+    },
+    {
+      id: "GKLJ",
+      name: "Gizi Klinik: Keahlian Lanjutan (Sp.GK)",
+      sub: "Gizi Onkologi, Perioperatif & Nutrigenomik",
+      col: "#9fd9c8",
+      focus: "nutrisi onkologi (kakeksia kanker, efek samping kemoterapi), nutrisi perioperatif (persiapan operasi & penyembuhan luka), dan nutrigenomik.",
+      localInsights: {
+        dd: "Pre-kakeksia atau kakeksia kanker, penurunan asupan akibat mukositis/mual terapi sistemik, atau defisit mikronutrien yang menghambat pemulihan jaringan.",
+        workup: "Skrining malnutrisi onkologi (PG-SGA), komposisi tubuh (massa otot/sarkopenia), kadar albumin, vitamin D, zinc, dan evaluasi gejala penyulit makan.",
+        plan: "Berikan diet tinggi energi-tinggi protein (1,2–1,5 g/kgBB/hari) dalam porsi kecil tapi sering, suplementasi nutrisi oral padat gizi, serta imunonutrisi perioperatif bila terindikasi."
+      }
+    }
+  ];
+
+  /**
+   * 3. CONTOH KASUS CEPAT PER RUANG
+   */
+  const QUICK_CASES = {
+    RAPAT: [
+      {
+        label: "CKD St.4 + DM Tipe 2 + Edema",
+        text: "Pasien laki-laki 62 tahun dengan CKD stadium 4 (eGFR 22), DM tipe 2 sejak 12 tahun, mengeluh kedua tungkai bengkak, cepat lelah, dan sesak napas ringan saat berjalan 50 meter. TD 165/95 mmHg."
+      },
+      {
+        label: "Demam 5 Hari + Ikterus + Nyeri Ulu Hati",
+        text: "Pasien perempuan 54 tahun datang dengan demam tinggi 5 hari, nyeri ulu hati, mual muntah, sklera tampak ikterik ringan, dan trombosit 88.000/µL."
+      },
+      {
+        label: "Lansia Nyeri Lutut + Riwayat Gastritis",
+        text: "Pasien lansia 72 tahun mengeluh nyeri kedua sendi lutut kronis memberat sejak 2 minggu, sering mengonsumsi obat antinyeri bebas, kini mengeluh perih ulu hati dan BAB kehitaman."
+      }
+    ],
+    CHIEF: [
+      {
+        label: "Pemilahan Kasus Multi-Komorbid",
+        text: "Dokter Puguh, pasien 66 tahun memiliki riwayat gagal jantung, diabetes, dan kreatinin naik menjadi 2,6 mg/dL. Tim subspesialis mana saja yang perlu dilibatkan dan bagaimana urutan prioritasnya?"
+      },
+      {
+        label: "Koordinasi Pasien Demam & Sesak",
+        text: "Pasien 58 tahun dengan riwayat PPOK dan hipertensi datang dengan batuk berdahak kuning, demam 3 hari, dan SpO2 90% udara ruangan. Mohon arahan koordinasi tim."
+      }
+    ],
+    DEFAULT: [
+      {
+        label: "Pendekatan Diagnosis & Terapi Awal",
+        text: "Mohon analisis pendekatan diagnosis banding, pemeriksaan penunjang prioritas, dan langkah tata laksana awal untuk pasien dewasa dengan keluhan utama di bidang ini."
+      },
+      {
+        label: "Penyesuaian Terapi pada Komorbid",
+        text: "Bagaimana penyesuaian terapi dan pemantauan keamanan obat pada pasien dengan gangguan fungsi ginjal atau hati ringan di bidang ini?"
+      }
+    ]
+  };
+
+  /**
+   * 4. REFERENSI DOM & STATE APLIKASI
+   */
+  const $ = (sel) => document.querySelector(sel);
+  const historyStore = {};
+  let currentRoom = null;
+  let abortController = null;
+  let isBusy = false;
+
+  /**
+   * 5. PEMILIHAN 2–4 TIM SUBSPESIALIS RELEVAN OLEH CHIEF LEADER
+   */
+  function selectRelevantTeams(caseText) {
+    const t = caseText.toLowerCase();
+
+    const rules = [
+      { id: "KGH", regex: /(ginjal|ckd|aki|kreatinin|ureum|egfr|lfg|hipertensi|edema|bengkak|dialisis|capd|proteinuria|urin)/, task: "Evaluasi status fungsi ginjal, balans cairan-elektrolit, dan penyesuaian dosis obat." },
+      { id: "KEMD", regex: /(dm|diabetes|gula|glukosa|hba1c|insulin|tiroid|metabolik|obesitas|dislipidemia|kolesterol)/, task: "Evaluasi kendali glikemik/metabolik dan penyesuaian regimen terapi endokrin." },
+      { id: "KKV", regex: /(jantung|sesak|nyeri dada|aritmia|gagal jantung|tekanan darah|td\s*1[5-9]|td\s*2|ekg|edem)/, task: "Evaluasi status hemodinamik, tanda kongesti jantung, dan risiko kardiovaskular." },
+      { id: "KGEH", regex: /(hati|liver|sirosis|ikterus|ikterik|kuning|lambung|ulu hati|maag|gerd|mual|muntah|diare|cerna|bab hitam|melena)/, task: "Evaluasi gangguan hepatobilier dan perlindungan mukosa saluran cerna." },
+      { id: "KPTI", regex: /(demam|infeksi|sepsis|tropik|dengue|dbd|tifoid|hiv|bakteri|virus|jamur|leukosit|trombosit)/, task: "Evaluasi etiologi infeksi tropis/bakterial, penapisan sepsis, dan strategi antimikroba." },
+      { id: "KP", regex: /(paru|batuk|sesak|asma|ppok|pneumonia|napas|spo2|dahak|efusi|tb|tuberkulosis)/, task: "Evaluasi status oksigenasi, jalan napas, dan kelainan parenkim/pleura paru." },
+      { id: "KR", regex: /(sendi|nyeri sendi|lutut|asam urat|gout|lupus|sle|autoimun|reumatik|otot|tulang|antinyeri|nsaid)/, task: "Evaluasi etiologi nyeri sendi/muskuloskeletal dan pilihan analgesik yang aman." },
+      { id: "KGer", regex: /(lansia|usia\s*(6[5-9]|[7-9][0-9])|tua|pikun|jatuh|polifarmasi|kerapuhan|frailty)/, task: "Evaluasi sindrom geriatri, skrining polifarmasi, dan penyesuaian dosis usia lanjut." },
+      { id: "KHOM", regex: /(anemia|hb|hemoglobin|trombosit|leukosit|kanker|tumor|benjolan|perdarahan|transfusi|kemoterapi)/, task: "Evaluasi kelainan hematologi, hemostasis, atau kebutuhan tata laksana onkologi." },
+      { id: "KAI", regex: /(alergi|urtikaria|biduran|angioedema|vaskulitis|hipersensitif)/, task: "Evaluasi mekanisme hipersensitivitas/imunologi dan identifikasi pencetus." },
+      { id: "KPsi", regex: /(stres|cemas|psikosomatik|panik|sulit tidur|insomnia|depresi)/, task: "Evaluasi faktor psikososial dan keterkaitan psikosomatik terhadap keluhan fisik." },
+      { id: "GKKM", regex: /(diet|nutrisi|gizi|malnutrisi|cairan|kalori|protein|ckd|diabetes|sirosis|gagal jantung)/, task: "Susun preskripsi terapi nutrisi medis presisi sesuai komorbid organ pasien." },
+      { id: "GKPK", regex: /(kritis|icu|hcu|sepsis|ventilator|ngt|parenteral|tpn|syok)/, task: "Tentukan target dukungan nutrisi fase akut/kritis dan jalur pemberiannya." },
+      { id: "GKLJ", regex: /(kanker|kakeksia|operasi|perioperatif|kemoterapi|radioterapi)/, task: "Susun dukungan nutrisi onkologi atau persiapan pemulihan perioperatif." }
+    ];
+
+    const scored = rules.map((r) => {
+      const matches = t.match(new RegExp(r.regex.source, "g"));
+      return {
+        agent: AGENTS.find((a) => a.id === r.id),
+        score: matches ? matches.length * 2 + 2 : 0,
+        task: r.task
+      };
+    }).filter((item) => item.agent && item.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    const selected = scored.slice(0, 4);
+
+    if (selected.length < 2) {
+      const defaults = [
+        { id: "KPTI", task: "Singkirkan fokus infeksi akut atau proses inflamasi sistemik." },
+        { id: "KGEH", task: "Evaluasi keluhan saluran cerna/hepatobilier dan keamanan medikasi." },
+        { id: "GKKM", task: "Evaluasi status nutrisi dan kebutuhan cairan-makronutrien dasar." }
+      ];
+      for (const d of defaults) {
+        if (!selected.some((s) => s.agent.id === d.id) && selected.length < 3) {
+          const ag = AGENTS.find((a) => a.id === d.id);
+          if (ag) selected.push({ agent: ag, score: 1, task: d.task });
+        }
+      }
+    }
+
+    return selected;
+  }
+
+  /**
+   * 6. MESIN RESPONS KLINIS (GEMINI API LIVE DENGAN FALLBACK LOKAL OTOMATIS)
+   */
+  function buildLocalClinicalResponse(agent, userPrompt, contextInfo = {}) {
+    if (agent.id === "CHIEF") {
+      if (contextInfo.mode === "MEETING_CONCLUSION") {
+        const teamList = (contextInfo.teams || []).map((t) => t.agent.id).join(", ");
+        return (
+          `Kesimpulan Rapat Tim Multidisiplin (dr. Puguh Widagdo, SpPD):\n\n` +
+          `1. Poin Kesepakatan Utama Lintas Tim (${teamList}):\n` +
+          `   • Kasus memerlukan pendekatan terpadu dengan memperhatikan keterkaitan antar-organ serta faktor pencetus akut.\n` +
+          `   • Seluruh terapi farmakologis wajib disesuaikan dengan status fungsi ginjal, hati, dan profil metabolik pasien.\n\n` +
+          `2. Rencana Tindak Lanjut Berurutan:\n` +
+          `   • Prioritas Segera: Stabilisasi hemodinamik/oksigenasi, pantau balans cairan dan tanda bahaya, serta lengkapi pemeriksaan laboratorium dasar & pencitraan terarah.\n` +
+          `   • Prioritas Lanjutan: Titrasi obat spesifik tiap bidang secara bertahap dan terapkan preskripsi nutrisi medis yang sesuai.\n` +
+          `   • Pemantauan: Evaluasi respons klinis dalam 24–48 jam serta edukasi tanda peringatan kepada pasien dan keluarga.\n\n` +
+          `Catatan: Draf ini merupakan dukungan edukasi dan diskusi klinis; keputusan medis akhir tetap berada pada dokter pemeriksa pasien secara langsung.`
+        );
+      }
+
+      const picks = selectRelevantTeams(userPrompt);
+      const pickLines = picks.map((p, i) => `   ${i + 1}. ${p.agent.id} (${p.agent.name}) — ${p.task}`).join("\n");
+      return (
+        `Terima kasih. Sebagai Chief Leader Tim Subspesialis Penyakit Dalam, saya (dr. Puguh Widagdo, SpPD) telah menelaah kasus yang Anda sampaikan.\n\n` +
+        `• Tim Subspesialis yang Relevan Dilibatkan:\n${pickLines}\n\n` +
+        `• Arahan Awal Chief Leader:\n` +
+        `   1. Pastikan penilaian tanda vital dan penapisan kegawatdaruratan (red flags) dilakukan terlebih dahulu.\n` +
+        `   2. Lakukan rekonsiliasi seluruh obat yang sedang dikonsumsi pasien untuk mencegah interaksi maupun toksisitas organ.\n` +
+        `   3. Lengkapi pemeriksaan penunjang dasar (${agent.localInsights.workup}).\n\n` +
+        `Silakan gunakan ruang "Rapat Tim Multidisiplin" bila ingin mendengarkan pembahasan lengkap dari masing-masing tim di atas secara berurutan.`
+      );
+    }
+
+    const ins = agent.localInsights;
+    const headerPrefix = contextInfo.mode === "MEETING_OPINION"
+      ? `Menanggapi arahan Chief Leader dr. Puguh Widagdo, SpPD (${contextInfo.task || "evaluasi bidang"}):\n\n`
+      : `Analisis dari sudut pandang ${agent.name}:\n\n`;
+
+    return (
+      `${headerPrefix}` +
+      `• Kemungkinan Penyebab / Diagnosis Banding:\n` +
+      `  ${ins.dd}\n\n` +
+      `• Pemeriksaan Penunjang Prioritas:\n` +
+      `  ${ins.workup}\n\n` +
+      `• Langkah Tata Laksana Awal:\n` +
+      `  ${ins.plan}`
+    );
+  }
+
+  async function tryGeminiLive(agent, turns, signal) {
+    const apiKey = "";
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    const systemPrompt = agent.id === "CHIEF"
+      ? `Anda adalah dr. Puguh Widagdo, SpPD, Chief Leader Tim Subspesialis Penyakit Dalam dan Gizi Klinik. Berpikir setingkat konsultan senior, jawab terstruktur dalam bahasa Indonesia yang jelas, empatik, dan mudah dipahami (maksimal sekitar 220 kata).`
+      : `Anda adalah konsultan subspesialis ${agent.name}, bagian dari tim yang dipimpin dr. Puguh Widagdo, SpPD. Fokus bidang: ${agent.focus}. Berikan analisis klinis terstruktur dalam bahasa Indonesia (maksimal sekitar 180 kata).`;
+
+    const contents = turns.map((t) => ({
+      role: t.role === "assistant" ? "model" : "user",
+      parts: [{ text: t.content }]
+    }));
+
+    const payload = {
+      contents,
+      systemInstruction: { parts: [{ text: systemPrompt }] }
+    };
+
+    const response = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal,
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error("API unavailable");
+    }
+
+    const result = await response.json();
+    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) {
+      throw new Error("Empty response");
+    }
+    return text;
+  }
+
+  async function streamWords(fullText, signal, onChunk, delayMs = 12) {
+    const tokens = fullText.split(/(\s+)/);
+    let acc = "";
+    for (let i = 0; i < tokens.length; i++) {
+      if (signal && signal.aborted) {
+        throw new DOMException("Proses dihentikan oleh pengguna.", "AbortError");
+      }
+      acc += tokens[i];
+      if (onChunk && i % 2 === 0) {
+        onChunk(acc);
+      }
+      if (tokens[i].trim().length > 0) {
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+    if (onChunk) onChunk(fullText);
+  }
+
+  async function generateResponse({ agent, turns, signal, onChunk, contextInfo = {} }) {
+    const latestUserText = turns[turns.length - 1]?.content || "";
+    let fullText = "";
+
+    try {
+      fullText = await tryGeminiLive(agent, turns, signal);
+    } catch (err) {
+      if (err && err.name === "AbortError") throw err;
+      fullText = buildLocalClinicalResponse(agent, latestUserText, contextInfo);
+    }
+
+    await streamWords(fullText, signal, onChunk, 12);
+    return fullText;
+  }
+
+  /**
+   * 7. RENDER DAFTAR DIREKTORI & RUANG OBROLAN
+   */
+  function renderDirectory() {
+    const listEl = $("#list");
+    if (!listEl) return;
+    listEl.textContent = "";
+
+    const allItems = [RAPAT_ROOM, ...AGENTS];
+
+    allItems.forEach((item) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "w-full text-left flex items-center gap-3.5 px-4 py-3.5 hover:bg-[var(--sf)] active:bg-[var(--sf2)] transition cursor-pointer group";
+
+      // Kotak Avatar Sebelah Kiri
+      const av = document.createElement("div");
+      if (item.useLogo) {
+        av.className = "w-12 h-12 rounded-2xl bg-white border-2 border-[var(--ac)] p-0.5 grid place-items-center shrink-0 shadow-sm transition-transform group-hover:scale-105 overflow-hidden";
+        av.innerHTML = LOGO_SVG;
+      } else {
+        av.className = "w-12 h-12 rounded-2xl grid place-items-center font-bold text-xs shrink-0 shadow-sm transition-transform group-hover:scale-105 border border-black/10";
+        av.style.backgroundColor = item.col;
+        av.style.color = "#14110a";
+        av.textContent = item.id;
+      }
+
+      // Informasi Ruang
+      const info = document.createElement("div");
+      info.className = "flex-1 min-w-0";
+
+      const topLine = document.createElement("div");
+      topLine.className = "flex items-center gap-2";
+
+      const nameEl = document.createElement("b");
+      nameEl.className = "text-[14.5px] sm:text-[15px] font-bold text-[var(--tx)] truncate";
+      nameEl.textContent = item.name;
+      topLine.appendChild(nameEl);
+
+      if (item.pill) {
+        const pill = document.createElement("span");
+        pill.className = "text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[var(--ac)]/20 text-[var(--ac)] shrink-0";
+        pill.textContent = item.pill;
+        topLine.appendChild(pill);
+      }
+
+      const subEl = document.createElement("span");
+      subEl.className = "block text-[11.5px] font-semibold text-[var(--ac)] truncate mt-0.5";
+      subEl.textContent = item.sub;
+
+      const descEl = document.createElement("span");
+      descEl.className = "block text-xs text-[var(--mu)] truncate mt-0.5";
+      descEl.textContent = item.focus;
+
+      info.append(topLine, subEl, descEl);
+
+      const chevron = document.createElement("span");
+      chevron.className = "text-[var(--mu)] group-hover:text-[var(--ac)] transition text-base shrink-0";
+      chevron.textContent = "›";
+
+      row.append(av, info, chevron);
+      row.addEventListener("click", () => openRoom(item));
+      listEl.appendChild(row);
+    });
+  }
+
+  function openRoom(room) {
+    currentRoom = room;
+    historyStore[room.id] = historyStore[room.id] || { messages: [], turns: [] };
+
+    const listEl = $("#list");
+    const chatEl = $("#chat");
+    const backBtn = $("#back");
+    const resetBtn = $("#reset");
+    const ttlEl = $("#ttl");
+    const subttlEl = $("#subttl");
+    const msgsEl = $("#msgs");
+
+    if (listEl) listEl.classList.add("hidden");
+    if (chatEl) {
+      chatEl.classList.remove("hidden");
+      chatEl.classList.add("flex");
+    }
+
+    if (backBtn) backBtn.hidden = false;
+    if (resetBtn) resetBtn.hidden = false;
+
+    if (ttlEl) ttlEl.textContent = room.name;
+    if (subttlEl) subttlEl.textContent = room.sub;
+
+    if (msgsEl) {
+      msgsEl.textContent = "";
+      if (room.id === "RAPAT") {
+        appendSystemBanner("Sampaikan kasus klinis pasien. Chief Leader dr. Puguh Widagdo, SpPD akan membuka rapat, memanggil 2–4 subspesialis paling relevan, meminta pendapat masing-masing tim, lalu menutup dengan kesimpulan terpadu.");
+      } else if (room.id === "CHIEF") {
+        appendSystemBanner("Anda terhubung langsung dengan Chief Leader dr. Puguh Widagdo, SpPD untuk konsultasi pemilahan kasus dan koordinasi tim subspesialis.");
+      } else {
+        appendSystemBanner(`Ruang konsultasi peran bersama ${room.name} — bagian dari tim dr. Puguh Widagdo, SpPD.`);
+      }
+
+      historyStore[room.id].messages.forEach((m) => {
+        appendBubble(m.sender, m.text, m.type, m.dotColor);
+      });
+    }
+
+    renderQuickExamples(room);
+    scrollToBottom();
+    const inputEl = $("#in");
+    if (inputEl) inputEl.focus();
+  }
+
+  function renderQuickExamples(room) {
+    const bar = $("#examplesBar");
+    const list = $("#examplesList");
+    if (!bar || !list) return;
+
+    list.textContent = "";
+    const hasHistory = (historyStore[room.id]?.messages?.length || 0) > 0;
+    if (hasHistory) {
+      bar.classList.add("hidden");
+      return;
+    }
+
+    bar.classList.remove("hidden");
+    const scenarios = QUICK_CASES[room.id] || QUICK_CASES.DEFAULT;
+
+    scenarios.forEach((sc) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "text-left text-xs px-3 py-1.5 rounded-xl bg-[var(--sf2)] border border-[var(--ln)] hover:border-[var(--ac)] text-[var(--tx)] transition active:scale-95";
+      btn.textContent = "💡 " + sc.label;
+      btn.addEventListener("click", () => {
+        const inputEl = $("#in");
+        if (inputEl) {
+          inputEl.value = sc.text;
+          autoResizeTextarea();
+          inputEl.focus();
+        }
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function appendSystemBanner(text) {
+    const msgsEl = $("#msgs");
+    if (!msgsEl) return;
+    const div = document.createElement("div");
+    div.className = "self-center max-w-xl text-center text-xs text-[var(--mu)] bg-[var(--sf)] border border-[var(--ln)] rounded-2xl px-4 py-2.5 my-1 leading-relaxed";
+    div.textContent = text;
+    msgsEl.appendChild(div);
+  }
+
+  function appendBubble(sender, text, type = "agent", dotColor = null) {
+    const msgsEl = $("#msgs");
+    if (!msgsEl) return null;
+
+    const wrap = document.createElement("div");
+    wrap.className = "msg-anim max-w-[92%] sm:max-w-[85%] px-3.5 py-2.5 rounded-2xl border text-sm leading-relaxed shadow-sm ";
+
+    if (type === "me") {
+      wrap.className += "self-end bg-[var(--me)] border-[var(--ln)] rounded-br-sm";
+    } else if (type === "chief") {
+      wrap.className += "self-start bg-[var(--ch)] border-[var(--ch-border)] rounded-bl-sm";
+    } else {
+      wrap.className += "self-start bg-[var(--sf)] border-[var(--ln)] rounded-bl-sm";
+    }
+
+    const head = document.createElement("div");
+    head.className = "flex items-center gap-2 mb-1";
+
+    if (dotColor && type !== "me") {
+      const dot = document.createElement("span");
+      dot.className = "w-2 h-2 rounded-full shrink-0";
+      dot.style.backgroundColor = dotColor;
+      head.appendChild(dot);
+    }
+
+    const who = document.createElement("div");
+    who.className = "text-[11px] font-bold tracking-wide " + (type === "me" ? "text-[var(--tx)] opacity-85" : "text-[var(--ac)]");
+    who.textContent = sender;
+    head.appendChild(who);
+
+    const body = document.createElement("div");
+    body.className = "whitespace-pre-wrap break-words text-[var(--tx)]";
+
+    if (text === "__LOADING__") {
+      body.innerHTML = `<span class="text-xs text-[var(--mu)] italic mr-1.5">Menyusun analisis klinis</span><span class="dot-flashing"><span></span><span></span><span></span></span>`;
+    } else {
+      body.textContent = text;
+    }
+
+    wrap.append(head, body);
+    msgsEl.appendChild(wrap);
+    scrollToBottom();
+    return body;
+  }
+
+  function scrollToBottom() {
+    const el = $("#msgs");
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+
+  /**
+   * 8. EKSEKUSI OBROLAN PERAN & RAPAT TIM MULTIDISIPLIN
+   */
+  async function askSingleAgent({ agent, turns, label, bubbleType, signal, contextInfo = {} }) {
+    const bodyEl = appendBubble(label, "__LOADING__", bubbleType, agent.col);
+    try {
+      const reply = await generateResponse({
+        agent,
+        turns,
+        signal,
+        contextInfo,
+        onChunk: (partial) => {
+          if (bodyEl) bodyEl.textContent = partial;
+          scrollToBottom();
+        }
+      });
+      return reply;
+    } catch (err) {
+      if (bodyEl) {
+        if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+          bodyEl.textContent = "Generasi dihentikan oleh pengguna.";
+        } else {
+          bodyEl.textContent = (err && err.message) || "Terjadi kendala saat menyusun respons.";
+        }
+      }
+      throw err;
+    }
+  }
+
+  async function runTeamMeeting(caseText, signal) {
+    const chief = AGENTS[0];
+    const roomState = historyStore["RAPAT"];
+
+    // Tahap 1: Chief Leader membuka rapat & memanggil 2-4 subspesialis relevan
+    const selectedTeams = selectRelevantTeams(caseText);
+    const openingSender = "dr. Puguh Widagdo, SpPD (Chief Leader)";
+    const openingEl = appendBubble(openingSender, "__LOADING__", "chief", chief.col);
+
+    const openingText =
+      `Rapat Tim Multidisiplin dibuka.\n\n` +
+      `Ringkasan Kasus: "${caseText}"\n\n` +
+      `Subspesialis yang dipanggil untuk memberikan telaah:\n` +
+      selectedTeams.map((t, i) => `${i + 1}. ${t.agent.id} — ${t.agent.name}\n   Fokus evaluasi: ${t.task}`).join("\n");
+
+    await streamWords(openingText, signal, (partial) => {
+      if (openingEl) openingEl.textContent = partial;
+      scrollToBottom();
+    }, 10);
+
+    roomState.messages.push({
+      sender: openingSender,
+      text: openingText,
+      type: "chief",
+      dotColor: chief.col
+    });
+
+    // Tahap 2: Tiap subspesialis menyampaikan analisis klinis secara berurutan
+    const collectedOpinions = [];
+
+    for (const item of selectedTeams) {
+      const promptForSpecialist =
+        `Anda mengikuti Rapat Tim Multidisiplin yang dipimpin Chief Leader dr. Puguh Widagdo, SpPD.\n` +
+        `Kasus Klinis: ${caseText}\n` +
+        `Arahan Chief untuk ${item.agent.id}: ${item.task}\n` +
+        `Berikan analisis singkat & terstruktur (diagnosis banding, pemeriksaan prioritas, langkah tata laksana awal).`;
+
+      const opinionText = await askSingleAgent({
+        agent: item.agent,
+        turns: [{ role: "user", content: promptForSpecialist }],
+        label: `${item.agent.id} • ${item.agent.name}`,
+        bubbleType: "agent",
+        signal,
+        contextInfo: { mode: "MEETING_OPINION", task: item.task }
+      });
+
+      roomState.messages.push({
+        sender: `${item.agent.id} • ${item.agent.name}`,
+        text: opinionText,
+        type: "agent",
+        dotColor: item.agent.col
+      });
+
+      collectedOpinions.push(`[${item.agent.id} - ${item.agent.name}]:\n${opinionText}`);
+    }
+
+    // Tahap 3: Chief Leader menutup rapat dengan kesimpulan terpadu
+    const promptForConclusion =
+      `Anda adalah dr. Puguh Widagdo, SpPD (Chief Leader) yang menutup Rapat Tim.\n` +
+      `Kasus Klinis: ${caseText}\n\n` +
+      `Pendapat Tim Subspesialis:\n${collectedOpinions.join("\n\n")}\n\n` +
+      `Susun kesimpulan rapat terpadu: poin kesepakatan lintas tim, rencana tindak lanjut berurutan, dan catatan bahwa keputusan klinis akhir tetap pada dokter pemeriksa.`;
+
+    const conclusionSender = "dr. Puguh Widagdo, SpPD — Kesimpulan Rapat Tim";
+    const conclusionText = await askSingleAgent({
+      agent: chief,
+      turns: [{ role: "user", content: promptForConclusion }],
+      label: conclusionSender,
+      bubbleType: "chief",
+      signal,
+      contextInfo: { mode: "MEETING_CONCLUSION", teams: selectedTeams }
+    });
+
+    roomState.messages.push({
+      sender: conclusionSender,
+      text: conclusionText,
+      type: "chief",
+      dotColor: chief.col
+    });
+  }
+
+  async function handleSend() {
+    const inputEl = $("#in");
+    if (!inputEl) return;
+    const text = inputEl.value.trim();
+    if (!text || isBusy || !currentRoom) return;
+
+    inputEl.value = "";
+    autoResizeTextarea();
+
+    isBusy = true;
+    const sendBtn = $("#send");
+    const stopBtn = $("#stop");
+    const examplesBar = $("#examplesBar");
+
+    if (sendBtn) sendBtn.disabled = true;
+    if (stopBtn) stopBtn.hidden = false;
+    if (examplesBar) examplesBar.classList.add("hidden");
+
+    abortController = new AbortController();
+    const signal = abortController.signal;
+
+    const roomState = historyStore[currentRoom.id];
+    appendBubble("Anda", text, "me");
+    roomState.messages.push({ sender: "Anda", text, type: "me" });
+
+    try {
+      if (currentRoom.id === "RAPAT") {
+        await runTeamMeeting(text, signal);
+      } else {
+        roomState.turns.push({ role: "user", content: text });
+
+        const senderLabel = currentRoom.id === "CHIEF"
+          ? "dr. Puguh Widagdo, SpPD (Chief Leader)"
+          : `${currentRoom.id} • ${currentRoom.name}`;
+        const bubbleType = currentRoom.id === "CHIEF" ? "chief" : "agent";
+
+        const reply = await askSingleAgent({
+          agent: currentRoom,
+          turns: roomState.turns,
+          label: senderLabel,
+          bubbleType,
+          signal,
+          contextInfo: { mode: "DIRECT_CHAT" }
+        });
+
+        roomState.turns.push({ role: "assistant", content: reply });
+        roomState.messages.push({
+          sender: senderLabel,
+          text: reply,
+          type: bubbleType,
+          dotColor: currentRoom.col
+        });
+      }
+    } catch (_) {
+      // Error tertangani aman pada gelembung pesan
+    } finally {
+      isBusy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      if (stopBtn) stopBtn.hidden = true;
+      abortController = null;
+    }
+  }
+
+  /**
+   * 9. UTILITAS UI, TEMA & INISIALISASI AMAN
+   */
+  function autoResizeTextarea() {
+    const ta = $("#in");
+    if (!ta) return;
+    ta.style.height = "44px";
+    ta.style.height = Math.min(ta.scrollHeight, 128) + "px";
+  }
+
+  function initTheme() {
+    const root = document.documentElement;
+    let savedTheme = "dark";
+    try {
+      savedTheme = localStorage.getItem("ipd_theme_mode") || "dark";
+    } catch (_) {}
+
+    root.setAttribute("data-theme", savedTheme);
+    const themeIcon = $("#themeIcon");
+    if (themeIcon) themeIcon.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+    const themeBtn = $("#themeToggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("ipd_theme_mode", next);
+        } catch (_) {}
+        if (themeIcon) themeIcon.textContent = next === "dark" ? "☀️" : "🌙";
+      });
+    }
+  }
+
+  function initApp() {
+    const hdrLogoBox = $("#hdrLogoBox");
+    if (hdrLogoBox) hdrLogoBox.innerHTML = LOGO_SVG;
+
+    const sendBtn = $("#send");
+    const inputEl = $("#in");
+    const stopBtn = $("#stop");
+    const resetBtn = $("#reset");
+    const backBtn = $("#back");
+
+    if (sendBtn) sendBtn.addEventListener("click", handleSend);
+
+    if (inputEl) {
+      inputEl.addEventListener("input", autoResizeTextarea);
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          handleSend();
+        }
+      });
+    }
+
+    if (stopBtn) {
+      stopBtn.addEventListener("click", () => {
+        if (abortController) abortController.abort();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (isBusy || !currentRoom) return;
+        historyStore[currentRoom.id] = { messages: [], turns: [] };
+        openRoom(currentRoom);
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        if (isBusy) return;
+        currentRoom = null;
+        const chatEl = $("#chat");
+        const listEl = $("#list");
+        const ttlEl = $("#ttl");
+        const subttlEl = $("#subttl");
+
+        if (chatEl) {
+          chatEl.classList.add("hidden");
+          chatEl.classList.remove("flex");
+        }
+        if (listEl) listEl.classList.remove("hidden");
+        if (backBtn) backBtn.hidden = true;
+        if (resetBtn) resetBtn.hidden = true;
+        if (ttlEl) ttlEl.textContent = "Obrolan Tim Subspesialis Penyakit Dalam";
+        if (subttlEl) subttlEl.textContent = "Chief Leader: dr. Puguh Widagdo, SpPD • 11 Subspesialis IPD & Gizi Klinik";
+      });
+    }
+
+    initTheme();
+    renderDirectory();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>
